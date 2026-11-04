@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141210">
+<title>Link test</title>
+<style>
+:root{--bg:#141210;--surface:#1E1B17;--ink:#EDE8DC;--dim:#857E6F;--acid:#C8FF00;--phosphor:#E4F5B8;--line:#3E3A33}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{max-width:520px;margin:0 auto;padding:20px 16px 48px;background:var(--bg);color:var(--ink);font:500 16px/1.4 Inter,system-ui,sans-serif}
+h1{font-size:26px;line-height:1.1;margin-bottom:8px}
+h2{margin:24px 0 8px;font:500 12px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+p{margin-bottom:12px;color:var(--dim)}
+.env{color:var(--phosphor);font:500 13px/1.4 ui-monospace,monospace}
+.ua{color:var(--dim);font:500 11px/1.4 ui-monospace,monospace;word-break:break-all}
+.row{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;margin-bottom:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.row b{flex:none;min-width:30px;color:var(--acid);font:500 15px/1 ui-monospace,monospace}
+#log{min-height:40px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;color:var(--phosphor);font:500 12px/1.5 ui-monospace,monospace;white-space:pre-wrap}
+button.clear{margin-top:8px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--dim);font:inherit}
+</style>
+</head>
+<body>
+<h1>Link test</h1>
+<p>Open this inside Instagram. Tap one row. If the YouTube app opens, note the number and whether you are signed in, then come back and tap the next row.</p>
+<p class="env" id="env"></p>
+<p class="ua" id="ua"></p>
+<div id="rows"></div>
+<h2>Log</h2>
+<div id="log"></div>
+<button class="clear" id="clear" type="button">Clear log</button>
+
+<script>
+var ID = 'dBqMzxWileo';
+var WATCH = 'https://www.youtube.com/watch?v=' + ID;
+var FALLBACK = encodeURIComponent(WATCH);
+var SUB = 'https://www.youtube.com/@HowBillionairesDie?sub_confirmation=1';
+var INTENT = 'intent://www.youtube.com/watch?v=' + ID + '#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=' + FALLBACK + ';end';
+var VND = 'vnd.youtube://' + ID;
+
+var IOS = [
+  ['i1', 'Plain YouTube link', {href: WATCH}],
+  ['i2', 'Short youtu.be link', {href: 'https://youtu.be/' + ID}],
+  ['i3', 'Plain link, new window', {href: WATCH, blank: true}],
+  ['i4', 'youtube:// app link', {href: 'youtube://www.youtube.com/watch?v=' + ID}],
+  ['i5', 'vnd.youtube:// app link', {href: VND}],
+  ['i6', 'Open in Safari link', {href: 'x-safari-https://www.youtube.com/watch?v=' + ID}],
+  ['i7', 'Instagram external browser link', {href: 'instagram://extbrowser/?url=' + FALLBACK}],
+  ['i8', 'App link fired by script on tap', {script: VND}],
+  ['i9', 'Automatic app launch, no tap', {auto: 'ios'}],
+  ['i10', 'Subscribe prompt, plain link', {href: SUB}],
+  ['i11', 'Subscribe prompt, app link', {href: 'youtube://www.youtube.com/@HowBillionairesDie?sub_confirmation=1'}]
+];
+var ANDROID = [
+  ['a1', 'Plain YouTube link', {href: WATCH}],
+  ['a2', 'Intent link to the YouTube app', {href: INTENT}],
+  ['a3', 'Intent link, vnd.youtube form', {href: 'intent://' + ID + '#Intent;scheme=vnd.youtube;package=com.google.android.youtube;S.browser_fallback_url=' + FALLBACK + ';end'}],
+  ['a4', 'vnd.youtube: app link', {href: 'vnd.youtube:' + ID}],
+  ['a5', 'Intent link to Chrome', {href: 'intent://www.youtube.com/watch?v=' + ID + '#Intent;scheme=https;package=com.android.chrome;end'}],
+  ['a6', 'Intent link fired by script on tap', {script: INTENT}],
+  ['a7', 'Automatic app launch, no tap', {auto: 'android'}],
+  ['a8', 'Subscribe prompt, plain link', {href: SUB}],
+  ['a9', 'Subscribe prompt, intent link', {href: 'intent://www.youtube.com/@HowBillionairesDie?sub_confirmation=1#Intent;scheme=https;package=com.google.android.youtube;end'}]
+];
+
+var ua = navigator.userAgent;
+var os = /iPhone|iPad|iPod/.test(ua) ? 'iPhone' : /Android/.test(ua) ? 'Android' : 'other';
+var app = /Instagram/.test(ua) ? 'Instagram' : /FBAN|FBAV|FB_IAB/.test(ua) ? 'Facebook' :
+  /TikTok|BytedanceWebview|musical_ly/.test(ua) ? 'TikTok' : /LinkedInApp/.test(ua) ? 'LinkedIn' :
+  /Telegram/.test(ua) ? 'Telegram' : /; wv\)/.test(ua) ? 'other in-app' : 'browser';
+document.getElementById('env').textContent = os + ' in ' + app;
+document.getElementById('ua').textContent = ua;
+
+var KEY = 'hbdtest';
+var logEl = document.getElementById('log');
+function read() { try { return JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+function render() { logEl.textContent = read().join('\n'); }
+function add(line) {
+  var l = read();
+  l.push(line);
+  try { sessionStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {}
+  render();
+}
+document.getElementById('clear').onclick = function () {
+  try { sessionStorage.removeItem(KEY); } catch (e) {}
+  render();
+};
+
+var armed = null;
+function arm(id) { armed = {id: id, t: performance.now()}; add(id + ' tapped'); }
+function left() {
+  if (!armed) return;
+  var ms = Math.round(performance.now() - armed.t);
+  if (ms < 3000) add(armed.id + ' left the page after ' + ms + ' ms');
+  armed = null;
+}
+document.addEventListener('visibilitychange', function () { if (document.hidden) left(); });
+window.addEventListener('pagehide', left);
+
+function makeRow(r) {
+  var id = r[0], label = r[1], o = r[2], el;
+  if (o.href) {
+    el = document.createElement('a');
+    el.href = o.href;
+    if (o.blank) { el.target = '_blank'; el.rel = 'noopener'; }
+    el.onclick = function () { arm(id); };
+  } else {
+    el = document.createElement('button');
+    el.type = 'button';
+    el.onclick = function () {
+      arm(id);
+      if (o.script) location.href = o.script;
+      else location.search = '?auto=' + o.auto;
+    };
+  }
+  el.className = 'row';
+  el.innerHTML = '<b>' + id + '</b><span></span>';
+  el.querySelector('span').textContent = label;
+  return el;
+}
+function section(title, rows) {
+  var box = document.getElementById('rows');
+  var h = document.createElement('h2');
+  h.textContent = title;
+  box.appendChild(h);
+  rows.forEach(function (r) { box.appendChild(makeRow(r)); });
+}
+if (os !== 'Android') section('iPhone', IOS);
+if (os !== 'iPhone') section('Android', ANDROID);
+
+render();
+
+var auto = new URLSearchParams(location.search).get('auto');
+if (auto) {
+  history.replaceState(null, '', location.pathname);
+  var target = auto === 'ios' ? VND : INTENT;
+  armed = {id: auto === 'ios' ? 'i9' : 'a7', t: performance.now() + 600};
+  setTimeout(function () { location.href = target; }, 600);
+  setTimeout(function () { if (!document.hidden) add('automatic launch: still on this page after 2.5 s'); }, 3100);
+}
+</script>
+</body>
+</html>
