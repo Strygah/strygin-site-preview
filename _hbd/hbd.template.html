@@ -1,0 +1,168 @@
+<!doctype html>
+<!-- stryg.in/hbd. Built by _hbd/build_hbd.py from _hbd/hbd.template.html and _hbd/episodes.json; edit those, not hbd.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141210">
+<title>How Billionaires Die</title>
+<link rel="canonical" href="https://stryg.in/hbd">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="How Billionaires Die">
+<meta property="og:url" content="https://stryg.in/hbd">
+<meta property="og:title" content="{{title}}">
+<meta property="og:image" content="https://i.ytimg.com/vi/{{id}}/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=JetBrains+Mono:wght@500&family=Onest:wght@800&display=swap">
+<style>
+:root{--bg:#141210;--surface:#1E1B17;--ink:#EDE8DC;--dim:#857E6F;--acid:#C8FF00;--phosphor:#E4F5B8;--line:#3E3A33}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{min-height:100svh;max-width:480px;margin:0 auto;padding:22px 20px calc(24px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);font:500 16px/1.4 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.scan{position:fixed;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(237,232,220,.05) 0 2px,transparent 2px 10px),radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.38))}
+.word{margin-bottom:18px;font:800 min(11.4vw,50px)/.98 Onest,system-ui,sans-serif;letter-spacing:-.015em;text-transform:uppercase}
+.word span{display:block}
+.die{position:relative;color:var(--acid);text-shadow:0 0 22px rgba(200,255,0,.45)}
+.die i{font-style:normal}
+.die i:first-child{animation:die 8s steps(1) infinite}
+.die i:last-child{position:absolute;left:0;top:0;opacity:0;animation:live 8s steps(1) infinite}
+@keyframes die{0%,86%{opacity:1}87%,88%{opacity:0}89%{opacity:1}90%,97%{opacity:0}98%,100%{opacity:1}}
+@keyframes live{0%,86%{opacity:0}87%,88%{opacity:1}89%{opacity:0}90%,97%{opacity:1}98%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.die i:first-child,.die i:last-child{animation:none}}
+.subscribe{position:relative;z-index:3;display:block;margin-bottom:18px;padding:17px 20px;border-radius:8px;background:var(--acid);color:var(--bg);font:800 17px/1 Onest,system-ui,sans-serif;text-align:center}
+.subscribe:active{transform:translateY(1px)}
+.poster{position:relative;display:block;overflow:hidden;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.poster img{display:block;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:8px;padding:9px 14px 9px 12px;border-radius:999px;background:var(--acid);color:var(--bg);font:800 14px/1 Onest,system-ui,sans-serif;box-shadow:0 0 20px rgba(200,255,0,.3)}
+.play::before{content:'';border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--bg)}
+.poster:active .play{transform:translateY(1px)}
+.strip{display:flex;justify-content:space-between;gap:12px;margin:0;padding:12px 0;border-bottom:1px solid var(--line);list-style:none;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--phosphor)}
+h1{margin-top:14px;font:800 23px/1.14 Onest,system-ui,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.index{margin-top:30px}
+.index h2{padding-bottom:10px;border-bottom:1px solid var(--line);font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.ep{display:grid;grid-template-columns:2.2em 1fr auto;gap:12px;align-items:start;padding:15px 0;border-bottom:1px dashed var(--line)}
+.ep::after{content:'\25B8';font:500 13px/1.5 'JetBrains Mono',ui-monospace,monospace;color:var(--acid)}
+.ep:active{background:rgba(200,255,0,.06)}
+.ep .n{font:500 13px/1.5 'JetBrains Mono',ui-monospace,monospace;color:var(--acid)}
+.ep strong{display:block;font:800 16px/1.24 Onest,system-ui,sans-serif;letter-spacing:-.005em}
+.ep small{display:block;margin-top:6px;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.debug{position:fixed;left:8px;right:8px;bottom:8px;z-index:4;max-height:40vh;overflow:auto;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(12,11,9,.94);font:500 11px/1.5 'JetBrains Mono',ui-monospace,monospace;color:var(--phosphor);white-space:pre-wrap}
+</style>
+<script>
+(function () {
+  // Where hits go: the hbd-link service, once it exists. Empty sends nothing; add ?debug to the URL to see the hits on the page.
+  var HIT_URL = '';
+  // From the phone test: how links open inside an in-app browser per platform, and where nothing opens the app (skip the page).
+  var METHOD = { ios: 'plain', android: 'plain' };
+  var PASS = { ios: false, android: false };
+  var LATEST = '{{id}}';
+
+  var VIA = {
+    plain: function (u) { return u; },
+    youtube: function (u) { return u.replace('https://', 'youtube://'); },
+    safari: function (u) { return u.replace('https://', 'x-safari-https://'); },
+    intent: function (u) { return 'intent://' + u.slice(8) + '#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=' + encodeURIComponent(u) + ';end'; },
+    chrome: function (u) { return 'intent://' + u.slice(8) + '#Intent;scheme=https;package=com.android.chrome;end'; }
+  };
+
+  var ua = navigator.userAgent;
+  var os = /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : 'other';
+  var app = /Instagram/.test(ua) ? 'instagram' : /FBAN|FBAV|FB_IAB/.test(ua) ? 'facebook' : /TikTok|BytedanceWebview|musical_ly/.test(ua) ? 'tiktok' : /LinkedInApp/.test(ua) ? 'linkedin' : /Telegram/.test(ua) ? 'telegram' : /; wv\)/.test(ua) || (os === 'ios' && !/Safari\//.test(ua)) ? 'in-app' : 'browser';
+  var inApp = app !== 'browser';
+  var mode = inApp && PASS[os] ? 'pass' : 'button';
+  var q = new URLSearchParams(location.search);
+  var debug = q.has('debug');
+  var ref = '', tz = '';
+  try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var base = {
+    hit_id: Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(8)), function (b) { return (b + 256).toString(16).slice(1); }).join(''),
+    video: LATEST, mode: mode, app: app, os: os, src: (q.get('s') || '').slice(0, 32), ref_domain: ref, lang: navigator.language || '', tz: tz
+  };
+
+  function send(event, extra) {
+    var row = { event: event }, k;
+    for (k in base) row[k] = base[k];
+    for (k in extra) row[k] = extra[k];
+    if (HIT_URL && navigator.sendBeacon) navigator.sendBeacon(HIT_URL, JSON.stringify(row));
+    if (debug) note(row);
+  }
+
+  // Debug log survives the trip to YouTube and back, so tap, left and unload show up on return.
+  function note(row) {
+    var log = [];
+    try { log = JSON.parse(sessionStorage.getItem('hbd-debug')) || []; } catch (e) {}
+    if (row) {
+      log.push(row);
+      try { sessionStorage.setItem('hbd-debug', JSON.stringify(log.slice(-12))); } catch (e) {}
+    }
+    var box = document.querySelector('.debug');
+    if (!box) return;
+    box.hidden = false;
+    box.textContent = (HIT_URL ? 'Sending to ' + HIT_URL : 'Preview: nothing is sent') + '\n' + log.map(function (r) {
+      return [r.event, r.target, r.video, r.mode, r.app + '/' + r.os, r.ms_to_left != null ? r.ms_to_left + ' ms' : ''].filter(Boolean).join('  ');
+    }).join('\n');
+  }
+
+  if (mode === 'pass') {
+    send('load');
+    location.replace('https://www.youtube.com/watch?v=' + LATEST);
+    return;
+  }
+
+  // left: the page went to the background within 2.5 s of a tap (the app opened, or the page navigated).
+  // unload: the page itself went away; a tap with left but no unload means another app took over.
+  var tapAt = 0, tapped = null;
+  function tap(e) {
+    var a = e.currentTarget;
+    tapAt = Date.now();
+    tapped = { target: a.getAttribute('data-t'), video: a.getAttribute('data-v') || LATEST };
+    send('tap', tapped);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden' || !tapAt) return;
+    var ms = Date.now() - tapAt;
+    if (ms <= 2500) send('left', { target: tapped.target, video: tapped.video, ms_to_left: ms });
+    tapAt = 0;
+  });
+  window.addEventListener('pagehide', function () { send('unload'); });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var via = inApp && VIA[METHOD[os]] || VIA.plain;
+    var links = document.querySelectorAll('a[data-t]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].href = via(links[i].href);
+      links[i].addEventListener('click', tap);
+    }
+    send('load');
+    if (debug) note();
+  });
+})();
+</script>
+</head>
+<body>
+<div class="scan" aria-hidden="true"></div>
+<header class="word" aria-label="How Billionaires Die">
+  <span>How</span>
+  <span>Billionaires</span>
+  <span class="die"><i>Die</i><i aria-hidden="true">Live</i></span>
+</header>
+<a class="subscribe" data-t="subscribe" href="https://www.youtube.com/@HowBillionairesDie?sub_confirmation=1">Subscribe on YouTube</a>
+<a class="poster" data-t="watch" data-v="{{id}}" href="https://www.youtube.com/watch?v={{id}}" aria-label="Watch on YouTube: {{title}}">
+  <img src="https://i.ytimg.com/vi/{{id}}/maxresdefault.jpg" alt="" width="1280" height="720" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/{{id}}/hqdefault.jpg'">
+  <span class="play" aria-hidden="true">Watch</span>
+</a>
+<ul class="strip"><li>Ep {{n}}</li><li>{{date}}</li><li>{{length}}</li></ul>
+<h1>{{title}}</h1>
+<!--index-->
+<section class="index">
+  <h2>Earlier episodes</h2>
+  <!--row--><a class="ep" data-t="watch" data-v="{{row_id}}" href="https://www.youtube.com/watch?v={{row_id}}"><span class="n">{{row_n}}</span><span><strong>{{row_title}}</strong><small>{{row_date}} · {{row_length}}</small></span></a><!--/row-->
+</section>
+<!--/index-->
+<pre class="debug" hidden></pre>
+</body>
+</html>
