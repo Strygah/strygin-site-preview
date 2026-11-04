@@ -36,9 +36,10 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .subscribe:active{transform:translateY(1px)}
 .poster{position:relative;display:block;overflow:hidden;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .poster img{display:block;width:100%;height:100%;object-fit:cover}
-.play{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:8px;padding:9px 14px 9px 12px;border-radius:999px;background:var(--acid);color:var(--bg);font:800 14px/1 Onest,system-ui,sans-serif;box-shadow:0 0 20px rgba(200,255,0,.3)}
-.play::before{content:'';border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--bg)}
-.poster:active .play{transform:translateY(1px)}
+.play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:rgba(20,18,16,.78);box-shadow:0 0 0 1.5px var(--acid),0 0 24px rgba(200,255,0,.3)}
+.play::after{content:'';position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent var(--acid)}
+.poster:active .play{background:var(--acid)}
+.poster:active .play::after{border-left-color:var(--bg)}
 .strip{display:flex;justify-content:space-between;gap:12px;margin:0;padding:12px 0;border-bottom:1px solid var(--line);list-style:none;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--phosphor)}
 h1{margin-top:14px;font:800 23px/1.14 Onest,system-ui,sans-serif;letter-spacing:-.01em;text-wrap:balance}
 .index{margin-top:30px}
@@ -56,8 +57,9 @@ h1{margin-top:14px;font:800 23px/1.14 Onest,system-ui,sans-serif;letter-spacing:
   // Where hits go: the hbd-link service, once it exists. Empty sends nothing; add ?debug to the URL to see the hits on the page.
   var HIT_URL = '';
   // How links open inside an in-app browser per platform, and where nothing opens the app (skip the page).
-  // iOS: Instagram keeps plain links in its own browser (seen 2026-11-04), so ask for the YouTube app; tap() falls back to the web.
-  var METHOD = { ios: 'youtube', android: 'plain' };
+  // iOS: Instagram keeps plain links in its own browser and blocks youtube:// too (both seen 2026-11-04), so plain for now.
+  // Any method other than plain gets tap()'s fallback to the web link.
+  var METHOD = { ios: 'plain', android: 'plain' };
   var PASS = { ios: false, android: false };
   var LATEST = 'dBqMzxWileo';
 
@@ -161,7 +163,7 @@ h1{margin-top:14px;font:800 23px/1.14 Onest,system-ui,sans-serif;letter-spacing:
 <a class="subscribe" data-t="subscribe" href="https://www.youtube.com/@HowBillionairesDie?sub_confirmation=1">Subscribe on YouTube</a>
 <a class="poster" data-t="watch" data-v="dBqMzxWileo" href="https://www.youtube.com/watch?v=dBqMzxWileo" aria-label="Watch on YouTube: How Long Will Larry Ellison Live? I Ran the Numbers">
   <img src="https://i.ytimg.com/vi/dBqMzxWileo/maxresdefault.jpg" alt="" width="1280" height="720" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/dBqMzxWileo/hqdefault.jpg'">
-  <span class="play" aria-hidden="true">Watch</span>
+  <span class="play" aria-hidden="true"></span>
 </a>
 <ul class="strip"><li>Ep 01</li><li>28 Oct 2026</li><li>24:08</li></ul>
 <h1>How Long Will Larry Ellison Live? I Ran the Numbers</h1>
