@@ -27,8 +27,8 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .word span{display:block}
 .die{position:relative;color:var(--acid);text-shadow:0 0 22px rgba(200,255,0,.45)}
 .die i{font-style:normal}
-.die i:first-child{animation:die 8s steps(1) infinite}
-.die i:last-child{position:absolute;left:0;top:0;opacity:0;animation:live 8s steps(1) infinite}
+.die i:first-child{animation:die 8s steps(1) -5.9s infinite}
+.die i:last-child{position:absolute;left:0;top:0;opacity:0;animation:live 8s steps(1) -5.9s infinite}
 @keyframes die{0%,86%{opacity:1}87%,88%{opacity:0}89%{opacity:1}90%,97%{opacity:0}98%,100%{opacity:1}}
 @keyframes live{0%,86%{opacity:0}87%,88%{opacity:1}89%{opacity:0}90%,97%{opacity:1}98%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.die i:first-child,.die i:last-child{animation:none}}
@@ -55,8 +55,9 @@ h1{margin-top:14px;font:800 23px/1.14 Onest,system-ui,sans-serif;letter-spacing:
 (function () {
   // Where hits go: the hbd-link service, once it exists. Empty sends nothing; add ?debug to the URL to see the hits on the page.
   var HIT_URL = '';
-  // From the phone test: how links open inside an in-app browser per platform, and where nothing opens the app (skip the page).
-  var METHOD = { ios: 'plain', android: 'plain' };
+  // How links open inside an in-app browser per platform, and where nothing opens the app (skip the page).
+  // iOS: Instagram keeps plain links in its own browser (seen 2026-11-04), so ask for the YouTube app; tap() falls back to the web.
+  var METHOD = { ios: 'youtube', android: 'plain' };
   var PASS = { ios: false, android: false };
   var LATEST = '{{id}}';
 
@@ -80,7 +81,7 @@ h1{margin-top:14px;font:800 23px/1.14 Onest,system-ui,sans-serif;letter-spacing:
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
   var base = {
     hit_id: Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(8)), function (b) { return (b + 256).toString(16).slice(1); }).join(''),
-    video: LATEST, mode: mode, app: app, os: os, src: (q.get('s') || '').slice(0, 32), ref_domain: ref, lang: navigator.language || '', tz: tz
+    video: LATEST, mode: mode, method: inApp && VIA[METHOD[os]] ? METHOD[os] : 'plain', app: app, os: os, src: (q.get('s') || '').slice(0, 32), ref_domain: ref, lang: navigator.language || '', tz: tz
   };
 
   function send(event, extra) {
@@ -103,7 +104,7 @@ h1{margin-top:14px;font:800 23px/1.14 Onest,system-ui,sans-serif;letter-spacing:
     if (!box) return;
     box.hidden = false;
     box.textContent = (HIT_URL ? 'Sending to ' + HIT_URL : 'Preview: nothing is sent') + '\n' + log.map(function (r) {
-      return [r.event, r.target, r.video, r.mode, r.app + '/' + r.os, r.ms_to_left != null ? r.ms_to_left + ' ms' : ''].filter(Boolean).join('  ');
+      return [r.event, r.target, r.video, r.mode, r.method, r.app + '/' + r.os, r.ms_to_left != null ? r.ms_to_left + ' ms' : ''].filter(Boolean).join('  ');
     }).join('\n');
   }
 
@@ -115,14 +116,20 @@ h1{margin-top:14px;font:800 23px/1.14 Onest,system-ui,sans-serif;letter-spacing:
 
   // left: the page went to the background within 2.5 s of a tap (the app opened, or the page navigated).
   // unload: the page itself went away; a tap with left but no unload means another app took over.
-  var tapAt = 0, tapped = null;
+  // An app link that leaves the page in front for 2 s didn't open the app (blocked, or no app): go to the web link.
+  var tapAt = 0, tapped = null, fallback = 0;
   function tap(e) {
-    var a = e.currentTarget;
+    var a = e.currentTarget, web = a.getAttribute('data-web');
     tapAt = Date.now();
     tapped = { target: a.getAttribute('data-t'), video: a.getAttribute('data-v') || LATEST };
     send('tap', tapped);
+    if (web && web !== a.href) {
+      clearTimeout(fallback);
+      fallback = setTimeout(function () { location.href = web; }, 2000);
+    }
   }
   document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') clearTimeout(fallback);
     if (document.visibilityState !== 'hidden' || !tapAt) return;
     var ms = Date.now() - tapAt;
     if (ms <= 2500) send('left', { target: tapped.target, video: tapped.video, ms_to_left: ms });
@@ -134,6 +141,7 @@ h1{margin-top:14px;font:800 23px/1.14 Onest,system-ui,sans-serif;letter-spacing:
     var via = inApp && VIA[METHOD[os]] || VIA.plain;
     var links = document.querySelectorAll('a[data-t]');
     for (var i = 0; i < links.length; i++) {
+      links[i].setAttribute('data-web', links[i].href);
       links[i].href = via(links[i].href);
       links[i].addEventListener('click', tap);
     }
