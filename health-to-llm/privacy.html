@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Health-to-LLM Privacy Policy · Alexey Strygin</title>
+<meta name="description" content="Privacy policy for Health-to-LLM, an iPhone app that copies your Apple Health data to a computer you own. No server, no account, no third parties.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://stryg.in/health-to-llm/privacy">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@700;800&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#000;color:#F0F0E8;-webkit-font-smoothing:antialiased}
+  .inner{padding:80px 80px 80px;max-width:1000px}
+  @media(max-width:768px){.inner{padding:56px 24px 40px}}
+  .back{font-family:'Space Mono',monospace;font-size:13px;color:#C8FF00;opacity:.7;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:8px;margin-bottom:40px}
+  .back:hover{opacity:1}
+  .title{font-family:'Onest',sans-serif;font-weight:800;font-size:clamp(32px,5vw,64px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase;color:#C8FF00;margin-bottom:16px}
+  .date{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin-bottom:48px}
+  .content{max-width:760px;font-family:'Space Grotesk',sans-serif}
+  .content h2{font-family:'Onest',sans-serif;font-weight:800;font-size:22px;text-transform:uppercase;color:#C8FF00;letter-spacing:-.01em;margin:44px 0 16px;line-height:1.1}
+  .content p{font-size:17px;line-height:1.65;margin-bottom:16px}
+  .content ul{margin:8px 0 16px 0;padding-left:24px;font-size:16px;line-height:1.6}
+  .content li{margin-bottom:8px}
+  .content li::marker{color:#C8FF00}
+  .content a{color:#C8FF00;text-decoration:none;border-bottom:1px solid rgba(200,255,0,.35)}
+  .content a:hover{border-bottom-color:#C8FF00}
+  .lead{font-size:20px;line-height:1.55;padding:20px 24px;border:1px solid rgba(200,255,0,.35);border-radius:6px;margin-bottom:12px}
+  .footer{margin-top:60px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;opacity:.4}
+</style>
+</head>
+<body>
+<div class="inner">
+  <a href="/" class="back">&larr; stryg.in</a>
+  <h1 class="title">Health-to-LLM<br>Privacy Policy</h1>
+  <p class="date">Effective 6 November 2026</p>
+
+  <div class="content">
+    <p class="lead">Health-to-LLM reads your Apple Health data and sends it to one place only: a receiver program that you run on a computer you own, at an address you choose, on your own network. The developer runs no server, collects nothing, and never sees your data.</p>
+
+    <h2>What the app reads</h2>
+    <p>With your permission, the app reads these Apple Health types: heart rate, resting heart rate, walking heart rate average, heart rate recovery, heart rate variability (SDNN), VO<sub>2</sub> max, respiratory rate, blood oxygen, sleeping wrist temperature, sleep analysis including stages, steps, walking and running distance, active and basal energy, exercise minutes, body mass, and workouts. The app never writes to Apple Health.</p>
+    <p>You decide which types the app may read in Apple's permission sheet, and you can change that at any time in Settings &rarr; Privacy &amp; Security &rarr; Health. A type you turn off is no longer read.</p>
+
+    <h2>Where the data goes</h2>
+    <p>Only to the receiver you paired the app with. The receiver is a program you install yourself on your own computer; the app talks to it over your local network and keeps the data in a database file in a folder you control. There is no account, no sign-in and no server operated by the developer. No copy of your health data is made anywhere else: not in iCloud, not in any analytics service, not with any third party. Your health data is never used for advertising or marketing, never sold, and never disclosed to anyone.</p>
+    <p>The connection to the receiver uses plain HTTP protected by a pairing token, so use the app on networks you trust, or put both devices on a private network such as Tailscale.</p>
+
+    <h2>What stays on the phone</h2>
+    <ul>
+      <li>The receiver's address and the pairing token, in the iOS Keychain.</li>
+      <li>Sync anchors, which record how far the copy has progressed.</li>
+      <li>Batches waiting to be delivered while the receiver is unreachable.</li>
+    </ul>
+    <p>Deleting the app removes all of this. The data already copied to your computer stays there, because it is yours; delete the folder if you want it gone.</p>
+
+    <h2>Permissions the app asks for</h2>
+    <ul>
+      <li><strong>Health</strong>, read only, for the types listed above.</li>
+      <li><strong>Local Network</strong>, to find your receiver on the network.</li>
+      <li><strong>Notifications</strong>, optional, for one reminder when nothing has synced for twelve hours.</li>
+      <li><strong>Background App Refresh</strong>, so iOS can wake the app to send new samples.</li>
+    </ul>
+
+    <h2>TestFlight</h2>
+    <p>If you install the app through TestFlight, Apple collects crash logs and basic usage data under Apple's TestFlight terms, and the developer receives crash reports and any feedback you choose to send through TestFlight. None of that contains your health data.</p>
+
+    <h2>Children</h2>
+    <p>The app is not directed at children under 13 and does not knowingly collect anything from them; it collects nothing from anyone.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version is posted at this address with a new effective date.</p>
+
+    <h2>Contact</h2>
+    <p>Alexey Strygin, <a href="mailto:alexey.strygin@gmail.com">alexey.strygin@gmail.com</a>.</p>
+  </div>
+
+  <p class="footer">Alexey Strygin · Health-to-LLM</p>
+</div>
+</body>
+</html>
