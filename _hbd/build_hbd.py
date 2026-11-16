@@ -16,6 +16,7 @@ import argparse
 import html
 import json
 import re
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -26,6 +27,8 @@ CHANNEL = "https://www.youtube.com/@HowBillionairesDie"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0 Safari/537.36",
     "Accept-Language": "en",
+    # YouTube's consent choice "reject all", so a runner in the EU doesn't get the consent page instead.
+    "Cookie": "SOCS=CAI",
 }
 VIDEO_ID = re.compile(r"[\w-]{11}")
 CLOCK = re.compile(r"\d{1,2}(?::\d{2}){1,2}")
@@ -50,9 +53,24 @@ def strings(node):
 
 
 def channel_videos():
-    """The Videos tab, newest first: {id: (length shown, age shown)}. Its first page holds about 30 videos."""
-    page = get(CHANNEL + "/videos")
-    data = json.loads(re.search(r"var ytInitialData = (\{.*?\});</script>", page, re.S).group(1))
+    """The Videos tab, newest first: {id: (length shown, age shown)}. Its first page holds about 30 videos.
+    Now and then YouTube answers GitHub's servers without the page data, so this tries three times."""
+    page = ""
+    for attempt in range(3):
+        if attempt:
+            time.sleep(15)
+        try:
+            page = get(CHANNEL + "/videos")
+        except urllib.error.URLError as e:
+            page = f"<title>{e}</title>"
+            continue
+        initial = re.search(r"var ytInitialData = (\{.*?\});</script>", page, re.S)
+        if initial:
+            break
+    else:
+        title = re.search(r"<title>(.*?)</title>", page, re.S)
+        raise SystemExit(f"Videos tab came back without its data 3 times (page title {title.group(1).strip() if title else None!r}); episodes.json left as it was.")
+    data = json.loads(initial.group(1))
     found = {}
 
     def walk(node):
